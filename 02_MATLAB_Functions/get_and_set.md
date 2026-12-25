@@ -22,3 +22,21 @@ In PSYC484, `waitforbuttonpress` waits for a user action; after confirming a key
 
 ## Generalizable intuition
 Objects bundle state and properties; select the source object and property name to retrieve a particular value. Distinguish reading state from changing state, and distinguish a value-producing expression from its assignment destination. For tables use named-variable dot notation, and for numeric arrays use indexing. Examples illustrative, not executed in MATLAB.
+
+
+## In-place modification versus property retrieval (2026-12-24)
+
+### Personal interpretation（转述）
+set 接收指定 figure，以及需要修改的属性名称与新值（例如颜色、尺寸），相当于直接对原有 figure 动刀。get 则提取输入对象的指定属性。
+
+### Refined understanding
+For a MATLAB graphics handle, set(fig,'Color',[0 0 0]) changes the existing object in place. It does not return a newly processed figure; the ordinary property-setting syntax requires no output assignment. Property/value pairs can be repeated in a single call. get(fig,'Color') retrieves the current property value without changing the figure. FontSize, for example, belongs to applicable graphics objects such as axes or text rather than being a general figure property.
+
+```matlab
+fig = figure;
+set(fig,'Color',[0 0 0],'Name','Experiment');
+c = get(fig,'Color');
+fig.Color = [1 1 1]; % equivalent direct property modification
+```
+
+Transferable intuition: distinguish a value-producing operation (get) from a state-changing operation (set). The graphics handle identifies the existing object; modifying its properties does not require constructing or assigning a new object. Examples illustrative, not executed in MATLAB.

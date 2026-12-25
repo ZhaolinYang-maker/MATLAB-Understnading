@@ -20,3 +20,22 @@ Separate in-memory data manipulation from persistent file storage (file I/O). Wr
 
 ## Research application
 In PSYC484, each actor × SNR summary is saved independently, then read back and aggregated into aligned vectors for fitting and plotting. Saving intermediate estimates permits analysis without rerunning the experiment, provided necessary configuration and files are retained. Example is illustrative, not executed in MATLAB.
+
+
+## Comparison with save() and load() (2026-12-24)
+
+### Personal interpretation（转述）
+writetable 承担了 save 的一部分广义功能（将内存数据持久化到文件），但更专门服务于表格数据的储存。
+
+### Refined understanding
+Both are file I/O / data persistence operations, but they are not interchangeable. save primarily persists MATLAB variables to MAT files (and supports limited ASCII export); writetable serializes a table to interoperable formats such as CSV or Excel. Merely changing the filename extension of save does not convert a table into CSV. MAT files preserve the original table type, variable name and metadata more faithfully; a CSV round trip may infer different variable types or names.
+
+```matlab
+save('SDTResults.mat','SDTEstimatesSummaryTable');
+load('SDTResults.mat'); % restores the saved variable
+writetable(SDTEstimatesSummaryTable,'SDTResults.csv');
+T = readtable('SDTResults.csv'); % reconstructs a table
+```
+
+### Generalizable intuition
+Choose a persistence method based on the object and intended downstream use: save/load for MATLAB-native state; writetable/readtable for portable tabular results. Both can be useful in the same experiment, for example retaining a MAT backup and exporting CSV summaries for R or Excel. Examples are illustrative, not executed.

@@ -39,3 +39,12 @@ T = readtable('SDTResults.csv'); % reconstructs a table
 
 ### Generalizable intuition
 Choose a persistence method based on the object and intended downstream use: save/load for MATLAB-native state; writetable/readtable for portable tabular results. Both can be useful in the same experiment, for example retaining a MAT backup and exporting CSV summaries for R or Excel. Examples are illustrative, not executed.
+
+## Argument order: save versus writetable (2026-12-24)
+
+Both can receive two arguments specifying what to persist and where, but their order differs. `save(filename, 'variableName')` takes the destination first and the variable name as text second; `writetable(T, filename)` takes the actual table object first and the destination second. `save(filename, 'A', 'B')` can persist several named variables; `save(filename)` saves all variables in the current workspace. Do not assume complementary I/O functions share argument order.
+
+```matlab
+save('Results.mat', 'Results');
+writetable(Results, 'Results.csv'); % Results must be a table
+```

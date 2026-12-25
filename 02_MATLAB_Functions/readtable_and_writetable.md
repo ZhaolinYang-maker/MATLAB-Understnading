@@ -48,3 +48,16 @@ Both can receive two arguments specifying what to persist and where, but their o
 save('Results.mat', 'Results');
 writetable(Results, 'Results.csv'); % Results must be a table
 ```
+
+## Default file location and working directory (2026-12-24)
+
+`save('Results.mat')` saves all variables in the current workspace to a file in the current working directory (Current Folder). A filename alone is a relative path. `pwd` returns the current working directory; `cd(folder)` changes it. The current directory need not be the folder containing the executing script. `save('results/Results.mat')` refers to a subfolder relative to the current directory, which must already exist. An absolute path explicitly specifies the destination. The same relative-path principle applies to `writetable` when writing files. For script-relative output, use `fileparts(mfilename('fullpath'))` inside a saved script and `fullfile` to construct the destination, creating output directories if needed.
+
+```matlab
+pwd
+save('Results.mat')
+scriptFolder = fileparts(mfilename('fullpath'));
+save(fullfile(scriptFolder,'Results.mat'))
+```
+
+Programming intuition: distinguish the data to be saved, its filename, and the directory used to resolve that filename.

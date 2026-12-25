@@ -107,3 +107,30 @@ Transferable intuition: parentheses specify positions independently across dimen
 ### Omitting a colon is not selecting all (2026-12-24)
 
 For a numeric matrix, `A(t)` is single-subscript linear indexing in column-major order; it is not shorthand for `A(t,:)`. For a table T, `T(t)` with only one parenthesis subscript is unsupported; specify both row and variable subscripts, e.g. `T(t,:)` for one row and all variables or `T(:,2)` for all rows and one variable. `T.VariableName` retrieves the named variable's contents across all rows. A colon explicitly selects the entire dimension, whereas omitting a dimension changes the indexing syntax. Example: for A = [10 20 30;40 50 60;70 80 90], A(2) is 40 and A(2,:) is [40 50 60]. Illustrative, not executed in MATLAB.
+
+
+## Vectorized indexing and explicit dimensions (2026-12-24)
+
+### Personal interpretation（转述）
+随机化本质仍然是索引信息：randperm 返回一组随机 indices，外层 trials() 同时提取多个指定位置的元素，依照索引的顺序重新组织为整体 vector，再储存到目标变量。倾向于在多维数据操作中明确写出索引维度，便于检查。
+
+### Refined understanding
+Vectorized indexing retrieves multiple elements with a single indexing expression, without an explicit for loop. Generate the permutation once; generating a fresh permutation on every iteration would not necessarily preserve a balanced trial list.
+
+```matlab
+trials = [10 20 30 40 50 60];
+n_trials = numel(trials);
+order = randperm(n_trials);
+rnd_trials = trials(order);
+% Equivalent for this numeric row vector:
+out = zeros(1,n_trials);
+for i = 1:n_trials
+    out(i) = trials(order(i));
+end
+% Explicit two-subscript form for a row vector:
+out = trials(1,order);
+% For a column vector B, use B(order,1).
+% For a trial table T, use T(order,:).
+```
+
+Explicit dimensions are often helpful when row/column meaning matters, but single-subscript indexing is valid and idiomatic for vectors; writing two subscripts is not automatically safer unless the actual dimensions are known. The central idea is indexed retrieval followed by assignment, not a special randomization operation on data values. Examples illustrative, not executed in MATLAB.

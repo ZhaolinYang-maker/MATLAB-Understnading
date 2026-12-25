@@ -103,3 +103,7 @@ currentStimulusEmotion = currentTrials.Emotion;
 For a table T, T(t,:) returns a one-row table retaining all variables; T(:,2) returns a table with the second variable. T.VariableName extracts the named variable's contents. In the PSYC484 trial loop, select the current trial by row, retain all its associated experimental variables, then use dot notation to extract emotion, stimulus path, etc.
 
 Transferable intuition: parentheses specify positions independently across dimensions; a colon means no restriction on the corresponding dimension. The same syntax allows table-wide row permutation T(order,:) without breaking correspondence across variables. Examples illustrative, not executed in MATLAB.
+
+### Omitting a colon is not selecting all (2026-12-24)
+
+For a numeric matrix, `A(t)` is single-subscript linear indexing in column-major order; it is not shorthand for `A(t,:)`. For a table T, `T(t)` with only one parenthesis subscript is unsupported; specify both row and variable subscripts, e.g. `T(t,:)` for one row and all variables or `T(:,2)` for all rows and one variable. `T.VariableName` retrieves the named variable's contents across all rows. A colon explicitly selects the entire dimension, whereas omitting a dimension changes the indexing syntax. Example: for A = [10 20 30;40 50 60;70 80 90], A(2) is 40 and A(2,:) is [40 50 60]. Illustrative, not executed in MATLAB.

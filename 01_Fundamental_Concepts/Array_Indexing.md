@@ -20,3 +20,22 @@ A(A > 30)      % [40 50]
 Reading A(I) does not change A. Indexing can select, repeat, or reorder. For a matrix, single-subscript indexing is column-major; A(rows,cols) uses two dimensions.
 
 **Generalizable intuition:** A supplies actual data; I supplies extraction instructions. Apply one index permutation to all linked trial variables to preserve correspondence.
+
+
+## Indexed assignment and preallocation (2026-12-24)
+
+The other side of indexing: A(s) on the left of an assignment tells MATLAB where to **write**, whereas A(s) on the right tells MATLAB where to **read**.
+
+```matlab
+levels = [-3 -6 -9 -12];
+values = zeros(1,numel(levels));
+for s = 1:numel(levels)
+    currentLevel = levels(s);  % read the condition at index s
+    values(s) = abs(currentLevel); % illustrative computed value
+end
+% values = [3 6 9 12]
+```
+
+Preallocation reserves an output array before a loop. In the PSYC484 analysis, each SNR-specific summary CSV is read using readtable; table dot notation such as T.nHit extracts the corresponding named column. The summaries are expected to contain one row. The statement counts(s) = T.nHit writes its scalar value into the output position aligned with levels(s). The same pattern assembles correct counts, total counts, d-prime and criterion for each actor before curve fitting or plotting.
+
+Transferable intuition: **preallocate → locate/read → extract → indexed assignment → aligned vectors.** Use the loop index to coordinate the source condition and destination position. Initial zeros are placeholders, not observed results; NaN can be a useful placeholder when distinguishing unfilled entries from genuine zero values. The example is illustrative, not executed in MATLAB.

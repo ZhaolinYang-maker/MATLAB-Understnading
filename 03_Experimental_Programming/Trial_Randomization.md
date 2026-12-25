@@ -24,3 +24,25 @@ T = repmat(stimulusTable,repetitions,1);
 T = T(randperm(height(T)),:);
 ```
 4 actors × 2 sentences × 2 emotions × 4 SNRs × 4 repetitions = 256 trials; 64 per actor, 16 per actor × SNR (8 per emotion). Four mixed-actor blocks of 64 with breaks after the first three. Actor and block are distinct.
+
+
+## Between-block breaks and final completion screen (2026-12-24)
+
+The learner independently added an else branch to the block loop to show a final completion message. The condition b < numBlocks distinguishes intermediate blocks from the last block, so changing the number of blocks does not require rewriting the branch.
+
+```matlab
+% Inside for b = 1:numBlocks, after saving the current block:
+if b < numBlocks
+    % Present break instructions and wait for participant input.
+else
+    text(ExperimentScreenAxes,0.5,0.5, ...
+        'Thank you! You have completed the experiment.', ...
+        'FontSize',50);
+    drawnow;
+    pause(3);
+end
+% After the outer block loop ends:
+close(ExperimentWindowScreen);
+```
+
+drawnow updates pending graphics before the deliberate display interval. close(fig) targets the specific figure, unlike close all, which can close unrelated figures. If the script already closes the experiment figure after the loop, avoid closing it again inside the final branch. This separates the control-flow decision (break versus finish), rendering, timing, and figure lifecycle. The snippet is illustrative and has not been executed in MATLAB; ensure the last trial's display is cleared before showing completion.

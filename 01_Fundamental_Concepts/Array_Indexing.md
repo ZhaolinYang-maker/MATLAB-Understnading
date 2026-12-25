@@ -83,3 +83,23 @@ A(2) = sqrt(36); % output 6 assigned to position 2
 ```
 
 Generalizable intuition: distinguish value-producing expressions (source), intermediate inputs, and assignment targets (destination). Parentheses alone do not tell whether the expression is a function call or array indexing. In experimental programming this helps trace the flow from index generation to stimulus reordering and from extracted statistics to preallocated result arrays. Examples illustrative, not executed in MATLAB.
+
+
+## Colon indexing and dimension selection (2026-12-24)
+
+A(row_indices,column_indices) specifies positions along two dimensions. A standalone colon (:) in an index position selects every element along that dimension. This differs from 1:n, which generates a numeric index vector.
+
+```matlab
+A = [10 20 30; 40 50 60; 70 80 90];
+A(2,:)       % [40 50 60], row 2 and all columns
+A(:,2)       % [20;50;80], all rows and column 2
+A([3 1],:)   % reorder/select rows, retain all columns
+A(:)         % all elements as a column vector in column-major order
+
+currentTrials = BlockTotalTrialTableRandomized(t,:);
+currentStimulusEmotion = currentTrials.Emotion;
+```
+
+For a table T, T(t,:) returns a one-row table retaining all variables; T(:,2) returns a table with the second variable. T.VariableName extracts the named variable's contents. In the PSYC484 trial loop, select the current trial by row, retain all its associated experimental variables, then use dot notation to extract emotion, stimulus path, etc.
+
+Transferable intuition: parentheses specify positions independently across dimensions; a colon means no restriction on the corresponding dimension. The same syntax allows table-wide row permutation T(order,:) without breaking correspondence across variables. Examples illustrative, not executed in MATLAB.

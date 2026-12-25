@@ -46,3 +46,7 @@ close(ExperimentWindowScreen);
 ```
 
 drawnow updates pending graphics before the deliberate display interval. close(fig) targets the specific figure, unlike close all, which can close unrelated figures. If the script already closes the experiment figure after the loop, avoid closing it again inside the final branch. This separates the control-flow decision (break versus finish), rendering, timing, and figure lifecycle. The snippet is illustrative and has not been executed in MATLAB; ensure the last trial's display is cleared before showing completion.
+
+### Multiline completion text
+
+In a MATLAB text call, `['THANK YOU! ' ... 'You have completed the experiment.']` horizontally concatenates character vectors into one line. The continuation marker `...` continues source code, not the displayed text. Use a cell array of character vectors such as `{'THANK YOU!', 'You have completed the experiment.'}` to display multiple lines. Set `HorizontalAlignment` to `center` and `VerticalAlignment` to `middle` for a centered message. Use `drawnow` before `pause(3)` and close the specific figure after the block loop. Illustrative, not run in MATLAB.

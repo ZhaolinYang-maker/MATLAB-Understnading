@@ -61,3 +61,25 @@ A(2) = T.nHit(2);
 ```
 
 Generalizable intuition: dot notation chooses the variable by name; parentheses choose positions (read on the RHS, write on the LHS). In tables, parentheses retain the table container and braces extract contents. The same loop index aligns each SNR with its stored statistic. Dot notation is also used by structs and objects, not exclusively tables. Illustrative examples, not executed in MATLAB.
+
+
+## Expression evaluation, return values and assignment destinations (2026-12-24)
+
+### Personal interpretation（转述）
+重要的不只是某个 function 执行什么操作，还要理解它的 return value 最终储存在哪里。作为另一个操作的 argument 时，function 的输出可以直接成为下一层的 input；作为赋值目标的变量或索引位置则接收右侧产生的结果。
+
+### Refined understanding
+In an ordinary assignment, MATLAB evaluates the right-hand-side expression and assigns its result to the left-hand-side target. The target may be a variable or an indexed part of an array. Function calls and indexing expressions can both produce values, but array indexing is not itself a function call. An intermediate value need not be assigned to a named variable; it can directly feed another operation. A function may also have side effects or multiple outputs, so not every call requires an assignment.
+
+```matlab
+trials = [4 5 6 4 5 6];
+order = randperm(numel(trials));
+rnd_trials = trials(order);
+% Equivalent in purpose (a new random draw):
+rnd_trials = trials(randperm(numel(trials)));
+
+A = zeros(1,4);
+A(2) = sqrt(36); % output 6 assigned to position 2
+```
+
+Generalizable intuition: distinguish value-producing expressions (source), intermediate inputs, and assignment targets (destination). Parentheses alone do not tell whether the expression is a function call or array indexing. In experimental programming this helps trace the flow from index generation to stimulus reordering and from extracted statistics to preallocated result arrays. Examples illustrative, not executed in MATLAB.

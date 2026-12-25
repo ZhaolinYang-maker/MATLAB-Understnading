@@ -19,6 +19,7 @@ Established 2026-12-24. The goal is not simply memorizing syntax, but understand
 - [randsample](02_MATLAB_Functions/randsample.md)
 - [dir and fullfile](02_MATLAB_Functions/dir_and_fullfile.md)
 - [readtable and writetable](02_MATLAB_Functions/readtable_and_writetable.md)
+- [get and set](02_MATLAB_Functions/get_and_set.md)
 
 ### 03 — Experimental Programming
 - [Factorial Design and Trial Randomization](03_Experimental_Programming/Trial_Randomization.md)
